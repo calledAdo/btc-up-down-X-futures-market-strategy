@@ -56,3 +56,5 @@ extend-exclude = [".venv", "data", "build", "dist"]
 # E741: single-letter OHLC unpacking (o, h, l, c).
 "scripts/**" = ["E402", "E701", "E702", "E741", "E401"]
 "tests/**" = ["E402", "E701", "E702", "E741", "E401"]
+"strategies/**/scripts/**" = ["E402", "E701", "E702", "E741", "E401"]
+"strategies/**/tests/**" = ["E402", "E701", "E702", "E741", "E401"]

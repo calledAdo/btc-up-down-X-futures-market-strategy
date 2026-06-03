@@ -72,15 +72,16 @@ the tested construction, is no.
 |   +-- reversal_days.py                    # Fakeout/reversal day classification
 |   +-- retrace_entry.py                    # Early fakeout + retrace entry detection
 |   +-- cover_target.py                     # Hedge-cost cover target math
-+-- scripts/
++-- scripts/                                # Shared data + volatility pipeline
 |   +-- fit_har_betas.py
 |   +-- fit_intraday_variance_curve.py
 |   +-- study_reversal_days.py
-|   +-- analyze_hedge_funded_entries.py
-|   +-- path_check_hedge_funded_entries.py
-|   +-- simulate_retrace_entries.py
-|   +-- simulate_retrace_cover_targets.py
-+-- tests/                                  # 295 unit tests
+|   +-- download_*.py                        # Binance/Polymarket downloaders
++-- strategies/                             # One self-contained folder per strategy
+|   +-- s1_hedge_funded_reversal/           #   scripts/ + tests/ + README
+|   +-- s2_path_aware_portfolio/
+|   +-- s3_swing_reversal_pattern_g/
++-- tests/                                  # Shared engine unit tests
 +-- data/
     +-- raw/                                # Raw Binance and Polymarket inputs
     +-- processed-plain-har-intraday-curve/ # Main generated research dataset
@@ -702,15 +703,15 @@ python3 scripts/study_reversal_days.py \
   --thresholds 0.0015 0.002
 
 # Test hedge-funded leverage economics
-python3 scripts/analyze_hedge_funded_entries.py \
+python3 strategies/s1_hedge_funded_reversal/scripts/analyze_hedge_funded_entries.py \
   data/processed-plain-har-intraday-curve/binance_polymarket/20260522Tmarket-files-z025-plain-har-intraday-curve-signals-leverage-fees
 
 # Path-check hedge-funded entries
-python3 scripts/path_check_hedge_funded_entries.py \
+python3 strategies/s1_hedge_funded_reversal/scripts/path_check_hedge_funded_entries.py \
   data/processed-plain-har-intraday-curve/binance_polymarket/20260522Tmarket-files-z025-plain-har-intraday-curve-signals-leverage-fees
 
 # Simulate early fakeout + retrace entries to K
-python3 scripts/simulate_retrace_entries.py \
+python3 strategies/s1_hedge_funded_reversal/scripts/simulate_retrace_entries.py \
   data/processed-plain-har-intraday-curve/binance_polymarket/20260522Tmarket-files-z025-plain-har-intraday-curve-signals-leverage-fees \
   --fakeout-threshold 0.0015 \
   --fakeout-window 300 \
@@ -718,7 +719,7 @@ python3 scripts/simulate_retrace_entries.py \
   --leverages 25 50 75 100
 
 # Simulate whether beyond-K continuation covers hedge cost
-python3 scripts/simulate_retrace_cover_targets.py \
+python3 strategies/s1_hedge_funded_reversal/scripts/simulate_retrace_cover_targets.py \
   data/processed-plain-har-intraday-curve/binance_polymarket/20260522Tmarket-files-z025-plain-har-intraday-curve-signals-leverage-fees \
   --fakeout-threshold 0.0015 \
   --fakeout-window 300 \
@@ -733,7 +734,7 @@ Run the test suite:
 python3 -m unittest discover -v
 ```
 
-At the time this README was written, the suite contained 295 passing tests.
+At the time this README was written, the suite contained 307 passing tests.
 
 ## Engineering Notes
 

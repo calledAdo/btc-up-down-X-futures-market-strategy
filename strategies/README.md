@@ -12,9 +12,9 @@ reproduction path to the result.
 
 | # | Strategy | Signal family | Hedge exit | Verdict |
 |---|---|---|---|---|
-| [1](01-hedge-funded-reversal/) | **Self-funding hedge-funded reversal** | fair-value mispricing + intraday confirmation | hold to resolution | ❌ Rejected |
-| [2](02-path-aware-portfolio/) | **Path-aware 7-signal portfolio** | fixed-time displacement buckets (S1–S8) | **closed at futures-stop minute** | ✅ Positive |
-| [3](03-swing-reversal-pattern-g/) | **Pattern G★ — 60-min swing reversal** | 3-candle swing + RSI(14) | hold to resolution | 🧪 Research candidate |
+| [1](s1_hedge_funded_reversal/) | **Self-funding hedge-funded reversal** | fair-value mispricing + intraday confirmation | hold to resolution | ❌ Rejected |
+| [2](s2_path_aware_portfolio/) | **Path-aware 7-signal portfolio** | fixed-time displacement buckets (S1–S8) | **closed at futures-stop minute** | ✅ Positive |
+| [3](s3_swing_reversal_pattern_g/) | **Pattern G★ — 60-min swing reversal** | 3-candle swing + RSI(14) | hold to resolution | 🧪 Research candidate |
 
 ## Datasets at a glance
 

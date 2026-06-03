@@ -24,7 +24,7 @@ jobs:
           pip install -e ".[dev]"
 
       - name: Lint (ruff)
-        run: ruff check src scripts tests
+        run: ruff check src scripts tests strategies
 
       - name: Test (unittest)
         run: python -m unittest discover -v

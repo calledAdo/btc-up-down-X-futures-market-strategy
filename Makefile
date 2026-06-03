@@ -24,11 +24,11 @@ test: ## Run the full unittest suite (no data dependency)
 
 .PHONY: lint
 lint: ## Lint with ruff
-	$(BIN)/ruff check src scripts tests
+	$(BIN)/ruff check src scripts tests strategies
 
 .PHONY: format
 format: ## Auto-format with ruff
-	$(BIN)/ruff format src scripts tests
+	$(BIN)/ruff format src scripts tests strategies
 
 .PHONY: check
 check: lint test ## Lint then test (what CI runs)
