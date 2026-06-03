@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hca-backtest"
+version = "0.1.0"
+description = "Cross-market quant research: Polymarket BTC Up/Down binaries hedged with Binance BTCUSDT perpetual futures."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Destiny Adokiye", email = "destinyadokiye8@gmail.com" }]
+keywords = ["quant", "backtest", "polymarket", "binance", "volatility", "har-rv", "hedging"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+hca-backtest = "src.hca_backtest.cli:main"
+
+[project.urls]
+Repository = "https://github.com/calledAdo/btc-updown-futures-hedge"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+# ---------------------------------------------------------------------------
+# Ruff: the library (src/) is held to ruff's default rule set (pyflakes +
+# common pycodestyle errors). The exploratory research scripts and the test
+# fixtures use terser idioms (compact one-liners, sys.path bootstrapping) that
+# are deliberately exempted below — they are linted for correctness (F-rules),
+# not style.
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".venv", "data", "build", "dist"]
+
+[tool.ruff.lint.per-file-ignores]
+# E402: scripts insert the repo root on sys.path before importing the package.
+# E701/E702/E401: compact statements common in research scripts.
+# E741: single-letter OHLC unpacking (o, h, l, c).
+"scripts/**" = ["E402", "E701", "E702", "E741", "E401"]
+"tests/**" = ["E402", "E701", "E702", "E741", "E401"]

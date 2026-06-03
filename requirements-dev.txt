@@ -1,0 +1,3 @@
+-r requirements.txt
+# Linting / formatting. Tests run on the stdlib `unittest` runner (no extra dep).
+ruff>=0.6

@@ -1,0 +1,4 @@
+# Runtime dependencies. The core probability model intentionally avoids SciPy
+# (uses math.erf for the normal CDF) to keep the research code portable.
+numpy>=1.26
+pandas>=2.2

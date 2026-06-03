@@ -1,0 +1,40 @@
+# ---- Data (2.8 GB; rebuilt via scripts/download_*.py — see data/README.md) ----
+data/
+!data/README.md
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Tooling caches ----
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ---- Research holdout protection (lockbox receipts must never be committed) ----
+*.lockbox-receipt
+*.lockbox-receipt.json
+**/lockbox_receipts/
+
+# ---- Agent / editor cruft ----
+.agents/
+.codex/
+.claude/
+.idea/
+.vscode/
+*.swp
+.DS_Store
