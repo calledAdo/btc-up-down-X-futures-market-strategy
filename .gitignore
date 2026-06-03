@@ -1,5 +1,5 @@
 # ---- Data (2.8 GB; rebuilt via scripts/download_*.py — see data/README.md) ----
-data/
+data/*
 !data/README.md
 
 # ---- Python ----
