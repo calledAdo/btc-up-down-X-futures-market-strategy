@@ -2,9 +2,9 @@
 
 Three distinct cross-market strategy tracks were tested on the same universe —
 Polymarket daily "Bitcoin Up or Down" binaries paired with Binance BTCUSDT
-perpetual futures, 410 daily markets (2025-03-16 → 2026-04-30), noon-ET →
-noon-ET window. They share the raw inputs and the HAR-RV volatility model but
-differ in signal family, exit discipline, dataset, and outcome.
+perpetual futures, noon-ET → noon-ET window. They share the raw inputs and the
+HAR-RV volatility model but differ in signal family, exit discipline, dataset,
+and outcome.
 
 Each subfolder is self-contained: it explains the strategy, states the verdict,
 documents which dataset it uses and how to rebuild it, and gives a step-by-step

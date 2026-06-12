@@ -71,9 +71,9 @@ always the side that pays if the futures mean-reversion is wrong at settlement.
 │   └── download_*.py / convert_*.py   #   Binance/Polymarket downloaders + converters
 ├── strategies/                        # One self-contained folder per strategy
 │   ├── README.md                      #   cross-strategy index + dataset map
-│   ├── s1_hedge_funded_reversal/      #   scripts/ + tests/ + README (full S1 write-up + results)
-│   ├── s2_path_aware_portfolio/       #   scripts/ + tests/ + README + FINDINGS.md
-│   └── s3_swing_reversal_pattern_g/   #   scripts/ + tests/ + README + SWING_STRATEGY.md
+│   ├── s1_hedge_funded_reversal/      #   scripts/ + tests/ + README (full write-up + results)
+│   ├── s2_path_aware_portfolio/       #   scripts/ + tests/ + README (full write-up + results)
+│   └── s3_swing_reversal_pattern_g/   #   scripts/ + tests/ + README (full write-up + results)
 ├── tests/                             # Shared engine unit tests
 ├── docs/                              # Supporting notes (e.g. polymarket price fidelity)
 └── data/                              # Raw inputs + generated datasets (see data/README.md)

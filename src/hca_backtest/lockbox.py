@@ -45,7 +45,7 @@ V41_SPLIT = SplitWindows(
     start=date(2025, 4, 1),
     research_end=date(2025, 11, 30),
     validation_end=date(2026, 2, 21),
-    holdout_end=date(2026, 4, 30),
+    holdout_end=date(2026, 5, 31),
 )
 
 

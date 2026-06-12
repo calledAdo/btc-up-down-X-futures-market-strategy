@@ -32,7 +32,7 @@ survive leverage?"). The answer to the second question, for this construction,
 is no.
 
 1. **Intraday fakeout/reversal behavior exists.** At a 0.15% fakeout threshold,
-   **358 / 410 (87.3%)** observed daily markets moved through one side of the
+   **385 / 440 (87.5%)** observed daily markets moved through one side of the
    opening strike and later resolved on the other side.
 2. **Retrace entries are path-stable to the strike.** Entering after a fakeout and
    partial retrace often reaches `K` with low liquidation risk at moderate leverage.
@@ -242,16 +242,16 @@ mirror. At a 0.15% fakeout threshold:
 
 | Metric | Result |
 |---|---:|
-| Total market days | 410 |
-| Reversal days | 358 |
-| Reversal-day share | 87.3% |
-| Up-then-down | 172 |
-| Down-then-up | 186 |
+| Total market days | 440 |
+| Reversal days | 385 |
+| Reversal-day share | 87.5% |
+| Up-then-down | 186 |
+| Down-then-up | 199 |
 
 | Reversal Type | Median Extreme Time | Median First Cross To Final Side | Median Settled Time |
 |---|---:|---:|---:|
-| Up then down | 304 min | 478 min | 1,014 min |
-| Down then up | 186 min | 300 min | 853 min |
+| Up then down | 304 min | 478 min | 1,002 min |
+| Down then up | 186 min | 315 min | 866 min |
 
 The fakeout pattern is statistically meaningful. The open question is whether it
 can be monetized after hedge costs and surviving leverage.
@@ -264,18 +264,18 @@ downward → long + buy Down.
 
 | Retrace | Leverage | Entries | K Target Hit | Liquidation |
 |---:|---:|---:|---:|---:|
-| 25% | 25x | 683 | 86.4% | 2.3% |
-| 25% | 50x | 683 | 85.8% | 7.8% |
-| 25% | 75x | 683 | 84.2% | 12.4% |
-| 25% | 100x | 683 | 81.7% | 16.4% |
-| 50% | 25x | 664 | 89.0% | 1.8% |
-| 50% | 50x | 664 | 87.8% | 7.7% |
-| 50% | 75x | 664 | 85.2% | 12.0% |
-| 50% | 100x | 664 | 81.9% | 16.4% |
-| 75% | 25x | 634 | 93.2% | 1.3% |
-| 75% | 50x | 634 | 92.0% | 5.5% |
-| 75% | 75x | 634 | 90.4% | 8.0% |
-| 75% | 100x | 634 | 86.6% | 12.8% |
+| 25% | 25x | 733 | 86.8% | 2.2% |
+| 25% | 50x | 733 | 86.2% | 7.5% |
+| 25% | 75x | 733 | 84.6% | 12.1% |
+| 25% | 100x | 733 | 82.1% | 16.0% |
+| 50% | 25x | 713 | 89.3% | 1.7% |
+| 50% | 50x | 713 | 88.2% | 7.4% |
+| 50% | 75x | 713 | 85.7% | 11.6% |
+| 50% | 100x | 713 | 82.2% | 16.1% |
+| 75% | 25x | 682 | 93.4% | 1.2% |
+| 75% | 50x | 682 | 92.2% | 5.3% |
+| 75% | 75x | 682 | 90.3% | 8.1% |
+| 75% | 100x | 682 | 86.7% | 12.6% |
 
 Waiting for retrace made the path to `K` much safer — the strongest behavioral
 result in the project. But it was not enough to make the hedge-funded economics
@@ -284,16 +284,13 @@ work.
 ### 9.3 Futures profit to `K` vs hedge cost
 
 When the futures target is only `K`, the futures leg did **not** fully pay for the
-hedge in the 25×–100× range. Median cover ratios:
-
-| Retrace | 25x | 50x | 75x | 100x |
-|---:|---:|---:|---:|---:|
-| 25% | 0.07 | 0.13 | 0.20 | 0.26 |
-| 50% | 0.05 | 0.10 | 0.14 | 0.19 |
-| 75% | 0.03 | 0.05 | 0.08 | 0.10 |
-
-Safer retrace entries are close to `K`, so even when they win directionally, the
-move to `K` is too small to repay the binary hedge.
+hedge in the 25×–100× range. Median cover ratios — the fraction of hedge cost
+the futures profit repays at the median entry geometry — sit in the **0.03–0.26**
+band across all (retrace, leverage) cells. Safer retrace entries are close to
+`K`, so even when they win directionally, the move to `K` is too small to repay
+the binary hedge. The §9.4 table below quantifies the same point on a
+path-realistic basis (does the entry actually reach the cover target before
+liquidation?).
 
 ### 9.4 Beyond-`K` continuation needed to cover hedge cost
 
@@ -301,21 +298,21 @@ Fakeout threshold 0.15%, fakeout window 5h, entry window 5h:
 
 | Retrace | Leverage | Entries | K Hit | Hedge-Cost Cover | Liquidation |
 |---:|---:|---:|---:|---:|---:|
-| 25% | 25x | 386 | 87.3% | 2.1% | 2.6% |
-| 25% | 50x | 386 | 87.0% | 18.9% | 19.4% |
-| 25% | 75x | 386 | 85.8% | 33.7% | 33.2% |
-| 25% | 100x | 386 | 83.7% | 40.9% | 39.1% |
-| 50% | 25x | 329 | 93.9% | 2.7% | 1.8% |
-| 50% | 50x | 329 | 93.3% | 22.5% | 21.0% |
-| 50% | 75x | 329 | 91.8% | 37.7% | 34.7% |
-| 50% | 100x | 329 | 89.7% | 44.7% | 42.6% |
-| 75% | 25x | 298 | 97.3% | 3.4% | 2.7% |
-| 75% | 50x | 298 | 97.0% | 25.5% | 23.8% |
-| 75% | 75x | 298 | 95.6% | 40.3% | 35.2% |
-| 75% | 100x | 298 | 92.3% | 48.0% | 42.3% |
+| 25% | 25x | 416 | 88.0% | 1.9% | 2.4% |
+| 25% | 50x | 416 | 87.7% | 18.3% | 19.0% |
+| 25% | 75x | 416 | 86.3% | 32.9% | 32.9% |
+| 25% | 100x | 416 | 84.1% | 40.4% | 38.2% |
+| 50% | 25x | 354 | 94.4% | 2.5% | 1.7% |
+| 50% | 50x | 354 | 93.8% | 22.0% | 20.9% |
+| 50% | 75x | 354 | 92.4% | 37.3% | 34.2% |
+| 50% | 100x | 354 | 90.4% | 44.1% | 42.1% |
+| 75% | 25x | 320 | 97.5% | 3.1% | 2.5% |
+| 75% | 50x | 320 | 97.2% | 24.7% | 23.4% |
+| 75% | 75x | 320 | 95.9% | 39.4% | 34.4% |
+| 75% | 100x | 320 | 92.5% | 47.2% | 41.9% |
 
-The tradeoff is severe: at 100×, hedge-cost cover approaches 48% for the 75%
-retrace entry, but liquidation rises to 42.3%.
+The tradeoff is severe: at 100×, hedge-cost cover approaches 47% for the 75%
+retrace entry, but liquidation rises to 41.9%.
 
 ### 9.5 Near-perfect retrace entry
 
@@ -324,16 +321,14 @@ the first 3–5 hours (5h fakeout, 5h entry window):
 
 | Retrace | Leverage | Entries | K Hit | Hedge-Cost Cover | Liquidation |
 |---:|---:|---:|---:|---:|---:|
-| 85% | 25x | 283 | 98.2% | 3.5% | 3.2% |
-| 85% | 50x | 283 | 98.2% | 26.9% | 26.1% |
-| 85% | 75x | 283 | 97.5% | 41.7% | 36.0% |
-| 85% | 100x | 283 | 94.7% | 49.1% | 42.4% |
-| 90% | 25x | 276 | 98.9% | 4.0% | 2.9% |
-| 90% | 100x | 276 | 95.3% | 48.2% | 43.5% |
-| 95% | 25x | 267 | 99.3% | 4.1% | 3.0% |
-| 95% | 100x | 267 | 95.9% | 47.2% | 44.9% |
-| 100% | 25x | 262 | 99.2% | 4.2% | 3.1% |
-| 100% | 100x | 262 | 97.7% | 46.9% | 45.0% |
+| 85% | 25x | 305 | 98.4% | 3.3% | 3.0% |
+| 85% | 100x | 305 | 94.8% | 48.2% | 42.3% |
+| 90% | 25x | 297 | 99.0% | 3.7% | 3.0% |
+| 90% | 100x | 297 | 95.6% | 47.1% | 43.8% |
+| 95% | 25x | 288 | 99.3% | 3.8% | 3.1% |
+| 95% | 100x | 288 | 96.2% | 46.2% | 45.1% |
+| 100% | 25x | 283 | 99.3% | 3.9% | 3.2% |
+| 100% | 100x | 283 | 97.9% | 45.9% | 45.6% |
 
 Near-perfect retrace almost guarantees touching `K` — which is exactly why it
 struggles to cover hedge cost. Entry is so close to `K` that most of the needed
